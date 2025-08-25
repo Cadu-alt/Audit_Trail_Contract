@@ -102,7 +102,6 @@
     (ok true)
   )
 )
-
 ;; Revoke contract authorization (owner only)
 (define-public (revoke-contract (contract principal))
   (let ((safe-contract (if (is-standard contract) contract contract)))
@@ -121,11 +120,9 @@
 (define-read-only (get-event (event-id uint))
   (map-get? audit-events { event-id: event-id })
 )
-
 (define-read-only (get-events-count)
   (- (var-get next-event-id) u1)
 )
-
 (define-read-only (is-contract-authorized (contract principal))
   (let ((safe-contract (if (is-standard contract) contract contract)))
     (is-authorized-contract safe-contract))
@@ -135,7 +132,6 @@
 (define-read-only (get-events-by-actor (actor principal))
   (ok "Use off-chain indexing for complex queries")
 )
-
 (define-read-only (get-events-by-identity (identity-id uint))
-  (ok "Use off-chain indexing for complex queries")
+  (ok "Use off-chain indexing for all complex queries")
 )
